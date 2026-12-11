@@ -8,16 +8,19 @@ export function createApp() {
   const app = express();
 
   const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+
   app.use(
     cors({
       origin: allowedOrigin,
       credentials: true,
     })
   );
+
   app.use(express.json());
 
   app.get('/api/health', (_req, res) => {
     const connected = isDbConnected();
+
     res.status(connected ? 200 : 503).json({
       ok: connected,
       database: connected ? 'connected' : 'disconnected',
@@ -39,3 +42,5 @@ export function createApp() {
 
   return app;
 }
+
+export default createApp();
